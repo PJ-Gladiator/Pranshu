@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pranshu Joshi — AI, Finance & Management</title>
+<meta name="description" content="Pranshu Joshi — National Program Coordinator, AI Consultant & Youth Leader from Nepal." />
+<meta property="og:title" content="Pranshu Joshi" />
+<meta property="og:description" content="Bridging AI, Finance and Human Impact." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0a0a0f; --bg2: #111118; --bg3: #18181f; --card: #1a1a24;
+    --border: rgba(255,255,255,0.07);
+    --accent1: #7c3aed; --accent2: #06b6d4; --accent3: #f59e0b; --accent4: #ec4899;
+    --text: #f1f0ff; --muted: #8b8aa0;
+    --tag-bg: rgba(124,58,237,0.15); --tag-border: rgba(124,58,237,0.35);
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-weight: 400; line-height: 1.7; overflow-x: hidden; }
+  h1,h2,h3,h4 { font-family: 'Syne', sans-serif; line-height: 1.15; }
+  body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"); pointer-events: none; z-index: 0; opacity: 0.5; }
+  .orb { position: fixed; border-radius: 50%; filter: blur(100px); pointer-events: none; z-index: 0; opacity: 0.18; }
+  .orb1 { width: 600px; height: 600px; background: var(--accent1); top: -200px; right: -150px; }
+  .orb2 { width: 400px; height: 400px; background: var(--accent2); bottom: 10%; left: -100px; }
+  .orb3 { width: 300px; height: 300px; background: var(--accent3); top: 40%; right: 10%; }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 4rem; background: rgba(10,10,15,0.78); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+  .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.3rem; background: linear-gradient(135deg, var(--accent1), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-decoration: none; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.87rem; font-weight: 500; letter-spacing: 0.02em; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta { padding: 0.45rem 1.3rem; border-radius: 100px; border: 1px solid var(--accent1); color: var(--accent1) !important; transition: background 0.2s, color 0.2s !important; }
+  .nav-cta:hover { background: var(--accent1); color: #fff !important; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: 0.3s; }
+
+  #hero { min-height: 100vh; display: flex; align-items: center; padding: 7rem 4rem 4rem; position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; }
+  .hero-inner { display: grid; grid-template-columns: 1fr 400px; gap: 4rem; align-items: center; width: 100%; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 1rem; border-radius: 100px; border: 1px solid rgba(6,182,212,0.35); background: rgba(6,182,212,0.08); font-size: 0.78rem; color: var(--accent2); margin-bottom: 1.5rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; }
+  .hero-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent2); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
+  .hero-name { font-size: clamp(3rem, 7vw, 5.5rem); font-weight: 800; line-height: 1.05; margin-bottom: 0.6rem; letter-spacing: -0.02em; }
+  .gradient-text { background: linear-gradient(135deg, #7c3aed, #06b6d4, #f59e0b); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero-roles { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.8rem; }
+  .hero-role-pill { padding: 0.35rem 1rem; border-radius: 100px; font-size: 0.82rem; font-weight: 500; border: 1px solid; letter-spacing: 0.02em; }
+  .pill-purple { background: rgba(124,58,237,0.12); border-color: rgba(124,58,237,0.35); color: #c4b5fd; }
+  .pill-cyan { background: rgba(6,182,212,0.1); border-color: rgba(6,182,212,0.3); color: #67e8f9; }
+  .pill-amber { background: rgba(245,158,11,0.1); border-color: rgba(245,158,11,0.3); color: #fcd34d; }
+  .hero-desc { color: var(--muted); font-size: 1rem; max-width: 500px; margin-bottom: 2.5rem; line-height: 1.85; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary { display: inline-block; padding: 0.85rem 2rem; border-radius: 100px; background: linear-gradient(135deg, var(--accent1), var(--accent2)); color: #fff; font-weight: 600; text-decoration: none; font-size: 0.95rem; transition: opacity 0.2s, transform 0.2s; }
+  .btn-primary:hover { opacity: 0.85; transform: translateY(-2px); }
+  .btn-outline { display: inline-block; padding: 0.85rem 2rem; border-radius: 100px; border: 1px solid var(--border); color: var(--text); font-weight: 500; text-decoration: none; font-size: 0.95rem; transition: border-color 0.2s, transform 0.2s; background: transparent; }
+  .btn-outline:hover { border-color: var(--accent1); transform: translateY(-2px); }
+  .hero-stats { display: flex; gap: 2rem; margin-top: 2.5rem; }
+  .stat { text-align: left; }
+  .stat-num { font-size: 1.8rem; font-weight: 800; font-family: 'Syne', sans-serif; }
+  .stat-lbl { font-size: 0.73rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; }
+  .hero-photo-wrap { position: relative; display: flex; justify-content: center; align-items: center; }
+  .hero-photo-ring { position: relative; width: 340px; height: 340px; }
+  .hero-photo-ring::before { content: ''; position: absolute; inset: -3px; border-radius: 50%; background: linear-gradient(135deg, var(--accent1), var(--accent2), var(--accent3)); z-index: 0; animation: spin 6s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .hero-photo-ring::after { content: ''; position: absolute; inset: 3px; border-radius: 50%; background: var(--bg); z-index: 1; }
+  .hero-photo { position: relative; z-index: 2; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: top center; }
+
+  section { position: relative; z-index: 1; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 6rem 4rem; }
+  .section-label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent2); font-weight: 600; margin-bottom: 0.75rem; }
+  .section-title { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; margin-bottom: 1rem; letter-spacing: -0.02em; }
+  .section-sub { color: var(--muted); max-width: 550px; margin-bottom: 4rem; font-size: 1.05rem; }
+  .divider { width: 60px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--accent1), var(--accent2)); margin-bottom: 1.5rem; }
+
+  #about { background: var(--bg2); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .about-text p { color: var(--muted); line-height: 1.9; margin-bottom: 1.2rem; font-size: 1.05rem; }
+  .about-text p strong { color: var(--text); font-weight: 500; }
+  .about-values { display: flex; flex-direction: column; gap: 1.2rem; }
+  .value-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem; display: flex; gap: 1.2rem; align-items: flex-start; transition: border-color 0.2s, transform 0.2s; }
+  .value-card:hover { border-color: var(--accent1); transform: translateX(4px); }
+  .value-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+  .value-card h4 { font-size: 1rem; font-weight: 700; margin-bottom: 0.3rem; font-family: 'Syne', sans-serif; }
+  .value-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+
+  #experience { background: var(--bg); }
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--accent1), var(--accent2), transparent); }
+  .timeline-item { position: relative; margin-bottom: 3rem; padding-left: 2rem; }
+  .timeline-dot { position: absolute; left: -2.6rem; top: 0.4rem; width: 14px; height: 14px; border-radius: 50%; background: var(--accent1); border: 3px solid var(--bg); box-shadow: 0 0 0 3px var(--accent1); }
+  .timeline-dot.cyan { background: var(--accent2); box-shadow: 0 0 0 3px var(--accent2); }
+  .timeline-dot.amber { background: var(--accent3); box-shadow: 0 0 0 3px var(--accent3); }
+  .timeline-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.3rem; }
+  .timeline-role { font-size: 1.15rem; font-weight: 700; font-family: 'Syne', sans-serif; }
+  .timeline-date { font-size: 0.78rem; padding: 0.25rem 0.8rem; border-radius: 100px; background: var(--bg3); border: 1px solid var(--border); color: var(--muted); white-space: nowrap; }
+  .timeline-org { color: var(--accent2); font-size: 0.9rem; margin-bottom: 0.75rem; font-weight: 500; }
+  .timeline-desc { color: var(--muted); font-size: 0.95rem; line-height: 1.75; }
+  .timeline-sub { margin-top: 1.2rem; display: flex; flex-direction: column; gap: 1rem; }
+  .timeline-sub-item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.25rem; }
+  .timeline-sub-item h5 { font-family: 'Syne', sans-serif; font-size: 0.92rem; font-weight: 700; color: var(--text); margin-bottom: 0.35rem; }
+  .timeline-sub-item p { font-size: 0.88rem; color: var(--muted); line-height: 1.65; }
+  .org-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent3); font-weight: 600; margin-bottom: 0.35rem; }
+
+  #projects { background: var(--bg2); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+  .project-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 2rem; transition: border-color 0.25s, transform 0.25s; display: flex; flex-direction: column; gap: 1rem; }
+  .project-card:hover { border-color: var(--accent1); transform: translateY(-6px); }
+  .project-card:hover .project-arrow { transform: translate(3px, -3px); }
+  .project-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .project-icon { width: 50px; height: 50px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+  .project-arrow { font-size: 1.2rem; color: var(--muted); transition: transform 0.2s; }
+  .project-card h3 { font-size: 1.1rem; font-weight: 700; }
+  .project-card p { color: var(--muted); font-size: 0.9rem; line-height: 1.7; flex: 1; }
+  .project-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+  .project-badge { font-size: 0.75rem; padding: 0.2rem 0.7rem; border-radius: 100px; font-weight: 600; }
+
+  #skills { background: var(--bg); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+  .skill-category { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 1.8rem; transition: border-color 0.2s; }
+  .skill-category:hover { border-color: var(--accent1); }
+  .skill-category h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent2); margin-bottom: 1.2rem; font-weight: 600; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-tag { padding: 0.35rem 0.9rem; border-radius: 100px; background: var(--tag-bg); border: 1px solid var(--tag-border); font-size: 0.82rem; color: #c4b5fd; font-weight: 500; }
+  .skill-tag.cyan { background: rgba(6,182,212,0.1); border-color: rgba(6,182,212,0.3); color: #67e8f9; }
+  .skill-tag.amber { background: rgba(245,158,11,0.1); border-color: rgba(245,158,11,0.3); color: #fcd34d; }
+  .skill-tag.pink { background: rgba(236,72,153,0.1); border-color: rgba(236,72,153,0.3); color: #f9a8d4; }
+
+  #services { background: var(--bg2); }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+  .service-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 2rem; text-align: center; transition: border-color 0.25s, transform 0.25s; }
+  .service-card:hover { border-color: var(--accent1); transform: translateY(-5px); }
+  .service-icon { width: 64px; height: 64px; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin: 0 auto 1.2rem; }
+  .service-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.7rem; }
+  .service-card p { color: var(--muted); font-size: 0.88rem; line-height: 1.7; }
+
+  #education { background: var(--bg); }
+  .edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+  .edu-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 2rem; transition: border-color 0.2s; position: relative; overflow: hidden; }
+  .edu-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent1), var(--accent2)); }
+  .edu-card:hover { border-color: var(--accent2); }
+  .edu-year { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent3); font-weight: 600; margin-bottom: 0.5rem; }
+  .edu-school { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .edu-degree { color: var(--muted); font-size: 0.95rem; margin-bottom: 0.75rem; }
+  .edu-gpa { display: inline-block; padding: 0.3rem 0.8rem; border-radius: 100px; background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.3); font-size: 0.82rem; color: #fcd34d; font-weight: 600; margin-bottom: 0.75rem; }
+  .edu-roles { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
+  .edu-role-tag { font-size: 0.75rem; padding: 0.2rem 0.65rem; border-radius: 100px; background: rgba(124,58,237,0.12); border: 1px solid rgba(124,58,237,0.25); color: #c4b5fd; }
+
+  .awards-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+  .award-item { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.2rem 1.5rem; display: flex; align-items: flex-start; gap: 1rem; transition: border-color 0.2s, transform 0.2s; }
+  .award-item:hover { border-color: var(--accent3); transform: translateX(4px); }
+  .award-emoji { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+  .award-text { font-size: 0.9rem; color: var(--muted); line-height: 1.5; }
+  .award-text strong { color: var(--text); font-weight: 500; display: block; margin-bottom: 0.15rem; }
+
+  #blog { background: var(--bg2); }
+  .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+  .blog-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 2rem; transition: border-color 0.25s, transform 0.25s; }
+  .blog-card:hover { border-color: var(--accent2); transform: translateY(-5px); }
+  .blog-tag { font-size: 0.75rem; padding: 0.2rem 0.7rem; border-radius: 100px; font-weight: 600; margin-bottom: 1rem; display: inline-block; }
+  .blog-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.6rem; line-height: 1.4; }
+  .blog-card p { color: var(--muted); font-size: 0.88rem; line-height: 1.7; margin-bottom: 1rem; }
+  .blog-meta { display: flex; align-items: center; gap: 0.5rem; color: var(--muted); font-size: 0.8rem; }
+  .blog-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--muted); }
+
+  #contact { background: var(--bg); }
+  .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .contact-left p { color: var(--muted); line-height: 1.8; margin-bottom: 2rem; }
+  .social-links { display: flex; flex-direction: column; gap: 1rem; }
+  .social-link { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.5rem; border-radius: 14px; border: 1px solid var(--border); text-decoration: none; color: var(--text); transition: border-color 0.2s, background 0.2s, transform 0.2s; }
+  .social-link:hover { border-color: var(--accent1); background: rgba(124,58,237,0.06); transform: translateX(4px); }
+  .social-icon { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+  .social-link-info { flex: 1; }
+  .social-link-name { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .social-link-val { font-weight: 500; font-size: 0.95rem; }
+  .social-arrow { color: var(--muted); font-size: 1rem; }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label { font-size: 0.82rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .form-group input, .form-group textarea { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 0.85rem 1.1rem; color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 0.95rem; outline: none; transition: border-color 0.2s; width: 100%; resize: vertical; }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--accent1); }
+  .form-group textarea { min-height: 130px; }
+  .form-submit { align-self: flex-start; cursor: pointer; border: none; font-family: 'DM Sans', sans-serif; }
+  #form-msg { font-size: 0.9rem; color: #67e8f9; display: none; }
+
+  footer { text-align: center; padding: 2rem 4rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; position: relative; z-index: 1; }
+  footer span { color: var(--accent1); }
+
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: rgba(10,10,15,0.97); flex-direction: column; gap: 0; padding: 1rem 0; border-bottom: 1px solid var(--border); }
+    .nav-links.open { display: flex; }
+    .nav-links li { border-bottom: 1px solid var(--border); }
+    .nav-links a { display: block; padding: 1rem 2rem; }
+    .hamburger { display: flex; }
+    #hero { padding: 6rem 1.5rem 3rem; }
+    .hero-inner { grid-template-columns: 1fr; text-align: center; }
+    .hero-photo-wrap { order: -1; justify-content: center; }
+    .hero-photo-ring { width: 220px; height: 220px; }
+    .hero-btns { justify-content: center; }
+    .hero-stats { justify-content: center; }
+    .hero-roles { justify-content: center; }
+    .hero-desc { margin-left: auto; margin-right: auto; }
+    .container { padding: 4rem 1.5rem; }
+    .about-grid, .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">PJ</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+  <button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+
+      <h1 class="hero-name">Pranshu<br><span class="gradient-text">Joshi</span></h1>
+      <div class="hero-roles">
+        <span class="hero-role-pill pill-purple">National Program Coordinator</span>
+        <span class="hero-role-pill pill-cyan">Associate AI Consultant</span>
+        <span class="hero-role-pill pill-amber">Event Organizer</span>
+      </div>
+      <p class="hero-desc">
+        A globally-minded changemaker from Nepal, leading national programs in Artificial Intelligence, advising companies on AI strategy across sectors, and organizing events that drive youth empowerment and lasting community impact.
+      </p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary">Get in Touch</a>
+        <a href="#projects" class="btn-outline">See My Work</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num" style="color:#7c3aed">3+</div>
+          <div class="stat-lbl">Active Roles</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" style="color:#06b6d4">5,000+</div>
+          <div class="stat-lbl">Lives Impacted</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" style="color:#f59e0b; font-size:1.2rem;">National & International</div>
+          <div class="stat-lbl">Scale Programs</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-photo-wrap">
+      <div class="hero-photo-ring">
+        <img class="hero-photo" src="Profile_Picture.png" alt="Pranshu Joshi" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#7c3aed,#06b6d4)'" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">Who I Am</p>
+      <h2 class="section-title">About Me</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>I am <strong>Pranshu Joshi</strong>, a young professional from Nepal with a genuine passion for creating impact at the intersection of <strong>Artificial Intelligence, Finance, and Community Development</strong>. I thrive at the crossroads of ideas and execution — building programs, advising organizations, and leading initiatives that go beyond surface-level results.</p>
+        <p>I serve as the <strong>National Program Coordinator of Nepal</strong> for two internationally recognized organizations: the <strong>International Olympiad of Artificial Intelligence (IOAI)</strong> and the <strong>International Linguistics Olympiad (ILO)</strong>. These are two distinct global competitions, and I represent Nepal at both — managing end-to-end coordination from team selection through to international representation.</p>
+        <p>As an <strong>Associate AI Consultant at Growcept Pvt. Ltd.</strong>, I work closely with organizations across both corporate and educational sectors to help them understand, adopt, and meaningfully integrate artificial intelligence into their operations. Whether it is designing AI strategies for businesses, conducting training sessions for institutions, or identifying automation opportunities, I bring both a technical understanding and a human-centered approach to every engagement.</p>
+        <p>I also serve as <strong>Project Head at BRAIN Foundation</strong>, a registered nonprofit organization with a clear focus on giving back to the community. Through this role, I lead AI training and workshop programs designed to make artificial intelligence genuinely accessible to students, educators, and local professionals — actively contributing to building a stronger, more informed AI community across Nepal.</p>
+      </div>
+      <div class="about-values reveal">
+        <div class="value-card">
+          <div class="value-icon" style="background:rgba(124,58,237,0.15)">🤖</div>
+          <div>
+            <h4>AI</h4>
+            <p>Leveraging cutting-edge AI tools to solve real problems and create scalable solutions for businesses and communities.</p>
+          </div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon" style="background:rgba(6,182,212,0.15)">📈</div>
+          <div>
+            <h4>Finance and Strategy</h4>
+            <p>Applying financial analysis and strategic thinking to drive growth and informed decision-making.</p>
+          </div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon" style="background:rgba(245,158,11,0.15)">🌍</div>
+          <div>
+            <h4>Community Impact</h4>
+            <p>Building programs and campaigns that create lasting change — from grassroots movements to national platforms.</p>
+          </div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon" style="background:rgba(236,72,153,0.15)">🎤</div>
+          <div>
+            <h4>Leadership and Oratory</h4>
+            <p>Leading diverse teams, speaking on national stages, and inspiring the next generation of changemakers in Nepal.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">My Journey</p>
+      <h2 class="section-title">Work Experience</h2>
+      <div class="divider"></div>
+      <p class="section-sub">Each role has been a step toward building something larger — across AI, business, and community.</p>
+    </div>
+    <div class="timeline reveal">
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-header">
+          <div class="timeline-role">National Program Coordinator — Nepal</div>
+          <div class="timeline-date">Nov 2025 – Present</div>
+        </div>
+        <p class="timeline-desc" style="margin-bottom:1rem">Representing Nepal at two distinct internationally recognized academic Olympiads, leading end-to-end national coordination for both programs with full responsibility for strategic planning, team management, sponsorships, and mentoring Nepal's representatives for global competition.</p>
+        <div class="timeline-sub">
+          <div class="timeline-sub-item">
+            <div class="org-label">Organization 1</div>
+            <h5>International Olympiad of Artificial Intelligence (IOAI)</h5>
+            <p>Coordinating Nepal's participation in the global AI Olympiad — identifying top student talent, building a national selection process, and preparing Nepal's team to compete at the international level.</p>
+          </div>
+          <div class="timeline-sub-item">
+            <div class="org-label">Organization 2</div>
+            <h5>International Linguistics Olympiad (ILO)</h5>
+            <p>Managing Nepal's end-to-end national program for the International Linguistics Olympiad — overseeing outreach, regional rounds, team training, and final international representation for Nepal.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot cyan"></div>
+        <div class="timeline-header">
+          <div class="timeline-role">Associate AI Consultant</div>
+          <div class="timeline-date">April 2026 – Present</div>
+        </div>
+        <div class="timeline-org">Growcept Pvt. Ltd.</div>
+        <p class="timeline-desc">Advising companies and institutions across corporate and educational sectors on AI adoption, integration, and strategy. Work spans designing tailored AI frameworks for businesses, delivering training sessions for educational institutions, identifying intelligent automation opportunities, and bridging the gap between AI capability and practical implementation for clients at varying stages of their digital journey.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot amber"></div>
+        <div class="timeline-header">
+          <div class="timeline-role">Project Head</div>
+          <div class="timeline-date">March 2026 – Present</div>
+        </div>
+        <div class="timeline-org">BRAIN Foundation (Registered Nonprofit)</div>
+        <p class="timeline-desc">Leading AI training and workshop initiatives under BRAIN Foundation with a core mission of giving back to the community. The work is centered on making artificial intelligence accessible, practical, and understandable for students, educators, and local professionals. Through structured workshops and hands-on training sessions, the goal is to actively contribute to building a broader, more informed AI community across Nepal.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">Impact Stories</p>
+      <h2 class="section-title">Projects and Initiatives</h2>
+      <div class="divider"></div>
+      <p class="section-sub">Each project is a chapter in a larger story — of youth, ambition, and meaningful change.</p>
+    </div>
+    <div class="projects-grid">
+
+      <div class="project-card reveal">
+        <div class="project-top">
+          <div class="project-icon" style="background:rgba(245,158,11,0.15)">🎤</div>
+          <div class="project-arrow">↗</div>
+        </div>
+        <h3>TEDx Maitighar — Kindred Kaleidoscope</h3>
+        <p>Volunteered on the organizing board as its youngest member for a national TEDx event that brought together 400+ attendees. Managed promotional campaigns and coordinated 10 high-profile speakers, contributing to an event that left a genuine mark on Kathmandu's ideas community.</p>
+        <div class="project-meta">
+          <span class="project-badge" style="background:rgba(245,158,11,0.12);color:#fcd34d;border:1px solid rgba(245,158,11,0.3)">Jan 2024 – Jun 2024</span>
+          <span class="project-badge" style="background:rgba(124,58,237,0.12);color:#c4b5fd;border:1px solid rgba(124,58,237,0.3)">400+ Attendees</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-top">
+          <div class="project-icon" style="background:rgba(6,182,212,0.15)">🤝</div>
+          <div class="project-arrow">↗</div>
+        </div>
+        <h3>Community Service — Volunteer Lead Organizer</h3>
+        <p>Organized multiple community outreach initiatives including a Rural Immersion Camp, Blood Donation drives, and School and Ashram visits. Raised donations and personally distributed books, clothes, and blankets to underserved communities — believing that real leadership is most meaningful when rooted in service.</p>
+        <div class="project-meta">
+          <span class="project-badge" style="background:rgba(6,182,212,0.12);color:#67e8f9;border:1px solid rgba(6,182,212,0.3)">Ongoing</span>
+          <span class="project-badge" style="background:rgba(124,58,237,0.12);color:#c4b5fd;border:1px solid rgba(124,58,237,0.3)">Community Focus</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-top">
+          <div class="project-icon" style="background:rgba(236,72,153,0.15)">♿</div>
+          <div class="project-arrow">↗</div>
+        </div>
+        <h3>Walkathon and Wheelchair Rally for Social Inclusion</h3>
+        <p>Organizer and Human Resource Manager of a national awareness campaign for the Center for Independent Living, Kathmandu. United 2,000+ participants across the event, raised $1,000, and secured national media coverage that amplified the challenges faced by people with disabilities.</p>
+        <div class="project-meta">
+          <span class="project-badge" style="background:rgba(236,72,153,0.12);color:#f9a8d4;border:1px solid rgba(236,72,153,0.3)">Aug 2024 – Feb 2025</span>
+          <span class="project-badge" style="background:rgba(124,58,237,0.12);color:#c4b5fd;border:1px solid rgba(124,58,237,0.3)">2,000+ Participants</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-top">
+          <div class="project-icon" style="background:rgba(124,58,237,0.15)">🧠</div>
+          <div class="project-arrow">↗</div>
+        </div>
+        <h3>National AI Olympiad — Nepal</h3>
+        <p>Leading Nepal's national program for the International Olympiad of Artificial Intelligence, identifying and nurturing the country's brightest student minds through a structured selection process and intensive preparation for international competition.</p>
+        <div class="project-meta">
+          <span class="project-badge" style="background:rgba(124,58,237,0.12);color:#c4b5fd;border:1px solid rgba(124,58,237,0.3)">Nov 2025 – Present</span>
+          <span class="project-badge" style="background:rgba(6,182,212,0.12);color:#67e8f9;border:1px solid rgba(6,182,212,0.3)">National Scale</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-top">
+          <div class="project-icon" style="background:rgba(245,158,11,0.15)">💡</div>
+          <div class="project-arrow">↗</div>
+        </div>
+        <h3>AI Consulting and Training — Growcept Pvt. Ltd.</h3>
+        <p>As part of Growcept's consulting work, delivered AI consulting and training engagements across corporate and educational clients in Nepal — helping organizations move from AI curiosity to confident implementation through structured guidance, workshops, and practical strategy sessions.</p>
+        <div class="project-meta">
+          <span class="project-badge" style="background:rgba(245,158,11,0.12);color:#fcd34d;border:1px solid rgba(245,158,11,0.3)">April 2026 – Present</span>
+          <span class="project-badge" style="background:rgba(124,58,237,0.12);color:#c4b5fd;border:1px solid rgba(124,58,237,0.3)">Multi-Sector</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">What I Bring</p>
+      <h2 class="section-title">Skills and Expertise</h2>
+      <div class="divider"></div>
+      <p class="section-sub">A multidisciplinary skill set spanning AI, finance, management, communication, and community building.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-category reveal">
+        <h4>Artificial Intelligence</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">AI Consulting</span>
+          <span class="skill-tag">AI Tools and Platforms</span>
+          <span class="skill-tag">Prompt Engineering</span>
+          <span class="skill-tag">AI Strategy</span>
+          <span class="skill-tag">Idea Generation</span>
+          <span class="skill-tag">AI for Business</span>
+        </div>
+      </div>
+      <div class="skill-category reveal">
+        <h4>Finance and Business</h4>
+        <div class="skill-tags">
+          <span class="skill-tag cyan">Financial Analysis</span>
+          <span class="skill-tag cyan">Market Research</span>
+          <span class="skill-tag cyan">Business Consulting</span>
+          <span class="skill-tag cyan">Client Acquisition</span>
+          <span class="skill-tag cyan">Proposal Writing</span>
+          <span class="skill-tag cyan">Smallholder Finance</span>
+        </div>
+      </div>
+      <div class="skill-category reveal">
+        <h4>Leadership and Management</h4>
+        <div class="skill-tags">
+          <span class="skill-tag amber">Team Management</span>
+          <span class="skill-tag amber">Strategic Planning</span>
+          <span class="skill-tag amber">Event Management</span>
+          <span class="skill-tag amber">Sponsorship Acquisition</span>
+          <span class="skill-tag amber">Program Coordination</span>
+        </div>
+      </div>
+      <div class="skill-category reveal">
+        <h4>Communication</h4>
+        <div class="skill-tags">
+          <span class="skill-tag pink">Public Speaking</span>
+          <span class="skill-tag pink">Debate</span>
+          <span class="skill-tag pink">Negotiation</span>
+          <span class="skill-tag pink">Community Outreach</span>
+          <span class="skill-tag pink">Social Media</span>
+          <span class="skill-tag pink">Campaign Management</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">How I Can Help</p>
+      <h2 class="section-title">Services I Offer</h2>
+      <div class="divider"></div>
+      <p class="section-sub">Whether you are a business, institution, or individual — here is how we can work together.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon" style="background:rgba(124,58,237,0.15)">🤖</div>
+        <h3>AI Consulting</h3>
+        <p>Helping businesses and institutions understand, adopt, and integrate AI tools to automate workflows, enhance decisions, and stay ahead of the curve.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon" style="background:rgba(6,182,212,0.15)">💼</div>
+        <h3>Business and Finance Advisory</h3>
+        <p>Market research, financial analysis, client acquisition support, and proposal development for startups and growing organizations.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon" style="background:rgba(245,158,11,0.15)">🎯</div>
+        <h3>Program and Event Management</h3>
+        <p>End-to-end coordination of academic programs, corporate events, and community initiatives from ideation to execution.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon" style="background:rgba(236,72,153,0.15)">🎤</div>
+        <h3>Public Speaking and Training</h3>
+        <p>Speaking at events, workshops, and conferences on AI, youth leadership, entrepreneurship, and social impact.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon" style="background:rgba(124,58,237,0.15)">🌱</div>
+        <h3>Community and Social Campaigns</h3>
+        <p>Designing and executing grassroots campaigns and nonprofit initiatives that mobilize communities and create real-world change.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon" style="background:rgba(6,182,212,0.15)">🔍</div>
+        <h3>Research and Analysis</h3>
+        <p>Field research, data collection, market studies, and analytical reports especially in finance, agriculture, and development sectors.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">Academic Foundation</p>
+      <h2 class="section-title">Education</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="edu-grid reveal">
+      <div class="edu-card">
+        <div class="edu-year">Aug 2023 – May 2025</div>
+        <div class="edu-school">St. Xavier's College Maitighar</div>
+        <div class="edu-degree">High School · National Examination Board · Kathmandu, Nepal</div>
+        <div class="edu-gpa">GPA 3.92 / 4.0</div>
+        <div class="edu-roles">
+          <span class="edu-role-tag">Class President</span>
+          <span class="edu-role-tag">Executive Head</span>
+          <span class="edu-role-tag">Human Resource Manager</span>
+        </div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">Mar 2013 – May 2023</div>
+        <div class="edu-school">GEMS School</div>
+        <div class="edu-degree">One to Ten · Secondary Education Examination · Lalitpur, Nepal</div>
+        <div class="edu-gpa">GPA 3.95 / 4.0</div>
+        <div class="edu-roles">
+          <span class="edu-role-tag">Class Representative</span>
+          <span class="edu-role-tag">Student Council</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 4rem;">
+      <div class="reveal">
+        <p class="section-label">Recognition</p>
+        <h2 class="section-title" style="font-size:2rem">Awards and Honours</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="awards-list">
+        <div class="award-item reveal">
+          <div class="award-emoji">🏆</div>
+          <div class="award-text"><strong>Duke of Edinburgh's International Award</strong>International recognition for excellence in personal development</div>
+        </div>
+        <div class="award-item reveal">
+          <div class="award-emoji">🎓</div>
+          <div class="award-text"><strong>Shramjyoti Education Award</strong>For outstanding academic excellence</div>
+        </div>
+        <div class="award-item reveal">
+          <div class="award-emoji">🔬</div>
+          <div class="award-text"><strong>National Science, Environment and Technology Exhibition</strong>Winner at national level competition</div>
+        </div>
+        <div class="award-item reveal">
+          <div class="award-emoji">🗣️</div>
+          <div class="award-text"><strong>Mahakumbha National Debating Championship</strong>Top 10 at national level debate</div>
+        </div>
+        <div class="award-item reveal">
+          <div class="award-emoji">🥇</div>
+          <div class="award-text"><strong>SXC Debates — First Prize</strong>Won first place at the St. Xavier's College inter-school debate competition</div>
+        </div>
+        <div class="award-item reveal">
+          <div class="award-emoji">🏅</div>
+          <div class="award-text"><strong>GEMS MUN — Honorable Mention</strong>Recognized for outstanding committee performance at GEMS Model United Nations</div>
+        </div>
+        <div class="award-item reveal">
+          <div class="award-emoji">⚽</div>
+          <div class="award-text"><strong>Real School of Nepal — National Runner Up</strong>Score the Goal Competition, representing GEMS School</div>
+        </div>
+        <div class="award-item reveal">
+          <div class="award-emoji">📚</div>
+          <div class="award-text"><strong>Kanchanjunga Education Award</strong>For academic excellence and leadership</div>
+        </div>
+        <div class="award-item reveal">
+          <div class="award-emoji">🏃</div>
+          <div class="award-text"><strong>Athlete of the Year and Soccer League Titles</strong>Recognised for sporting excellence and team leadership</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">Thoughts and Ideas</p>
+      <h2 class="section-title">Blog</h2>
+      <div class="divider"></div>
+      <p class="section-sub">Perspectives on AI, finance, youth leadership, and impact — coming soon.</p>
+    </div>
+    <div class="blog-grid reveal">
+      <div class="blog-card">
+        <div class="blog-tag" style="background:rgba(124,58,237,0.12);color:#c4b5fd;border:1px solid rgba(124,58,237,0.3)">Artificial Intelligence</div>
+        <h3>How AI is Reshaping the Future of Work in Nepal</h3>
+        <p>From automation to opportunity — exploring what artificial intelligence means for Nepal's growing workforce and economy.</p>
+        <div class="blog-meta"><span>Coming Soon</span><div class="blog-dot"></div><span>5 min read</span></div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-tag" style="background:rgba(6,182,212,0.12);color:#67e8f9;border:1px solid rgba(6,182,212,0.3)">Finance</div>
+        <h3>Why Smallholder Farmers Cannot Access Finance and What We Can Do</h3>
+        <p>Lessons from five districts across Nepal, drawn from ground-level research on agriculture and financial inclusion.</p>
+        <div class="blog-meta"><span>Coming Soon</span><div class="blog-dot"></div><span>7 min read</span></div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-tag" style="background:rgba(245,158,11,0.12);color:#fcd34d;border:1px solid rgba(245,158,11,0.3)">Youth Leadership</div>
+        <h3>What Running a National Program at 17 Taught Me About Leadership</h3>
+        <p>The unscripted lessons from leading at a national scale — on people, responsibility, and finding your purpose early.</p>
+        <div class="blog-meta"><span>Coming Soon</span><div class="blog-dot"></div><span>6 min read</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="contact-left reveal">
+        <p class="section-label">Let's Connect</p>
+        <h2 class="section-title">Get in Touch</h2>
+        <div class="divider"></div>
+        <p>Whether you have a project in mind, want to collaborate, or just want to say hello, I would love to hear from you. Reach out and let us build something meaningful together.</p>
+        <div class="social-links">
+          <a href="mailto:pranshumail2064@gmail.com" class="social-link">
+            <div class="social-icon" style="background:rgba(245,158,11,0.15)">✉️</div>
+            <div class="social-link-info">
+              <div class="social-link-name">Email</div>
+              <div class="social-link-val">pranshumail2064@gmail.com</div>
+            </div>
+            <div class="social-arrow">→</div>
+          </a>
+          <a href="https://www.linkedin.com/in/pranshujoshi-/" target="_blank" rel="noopener" class="social-link">
+            <div class="social-icon" style="background:rgba(6,182,212,0.15)">💼</div>
+            <div class="social-link-info">
+              <div class="social-link-name">LinkedIn</div>
+              <div class="social-link-val">linkedin.com/in/pranshujoshi</div>
+            </div>
+            <div class="social-arrow">→</div>
+          </a>
+          <a href="https://www.instagram.com/pranshujoshi_/" target="_blank" rel="noopener" class="social-link">
+            <div class="social-icon" style="background:rgba(236,72,153,0.15)">📸</div>
+            <div class="social-link-info">
+              <div class="social-link-name">Instagram</div>
+              <div class="social-link-val">@pranshujoshi_</div>
+            </div>
+            <div class="social-arrow">→</div>
+          </a>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="contact-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Your Name</label>
+              <input type="text" id="fname" placeholder="Jane Doe" />
+            </div>
+            <div class="form-group">
+              <label>Your Email</label>
+              <input type="email" id="femail" placeholder="jane@email.com" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Subject</label>
+            <input type="text" id="fsubject" placeholder="What would you like to discuss?" />
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea id="fmsg" placeholder="Tell me about your project, idea, or question..."></textarea>
+          </div>
+          <button class="btn-primary form-submit" onclick="handleForm()">Send Message →</button>
+          <p id="form-msg"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span>Pranshu Joshi</span> · Nepal · Crafted with passion and purpose 🇳🇵</p>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+
+  function handleForm() {
+    const name = document.getElementById('fname').value.trim();
+    const email = document.getElementById('femail').value.trim();
+    const subject = document.getElementById('fsubject').value.trim();
+    const msg = document.getElementById('fmsg').value.trim();
+    const el = document.getElementById('form-msg');
+    if(!name || !email || !msg) {
+      el.style.display = 'block';
+      el.style.color = '#f9a8d4';
+      el.textContent = 'Please fill in all required fields.';
+      return;
+    }
+    const mailto = 'mailto:pranshumail2064@gmail.com?subject=' + encodeURIComponent(subject || 'Website Enquiry from ' + name) + '&body=' + encodeURIComponent('From: ' + name + '\nEmail: ' + email + '\n\n' + msg);
+    window.location.href = mailto;
+    el.style.display = 'block';
+    el.style.color = '#67e8f9';
+    el.textContent = 'Opening your email client... Thank you for reaching out!';
+  }
+
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+  });
+</script>
+</body>
+</html>
